@@ -1,0 +1,12 @@
+<?xml version="1.0" ?>
+<odoo>
+    <data>
+        <record id="seq_peminjaman_mobil" model="ir.sequence">
+            <field name="name">Peminjaman Mobil Sequence</field>
+            <field name="code">peminjaman.mobil.seq</field>
+            <field name="prefix"></field>
+            <field name="padding">4</field>
+            <field name="number_increment">1</field>
+        </record>
+    </data>
+</odoo>

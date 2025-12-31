@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo noupdate="1">
+
+    <!-- MAIN TIER DEFINITION -->
+    <record id="peminjaman_mobil_tier_definition" model="tier.definition">
+        <field name="name">Approval Peminjaman Mobil</field>
+        <field name="model_id" ref="model_peminjaman_mobil"/>
+        <field name="definition_type">formula</field>
+        <field name="review_type">user</field>
+    </record>
+
+    <!-- STEP 1 : MANAGER DEPT PEMOHON -->
+    <record id="peminjaman_mobil_tier_line_manager_dept" model="tier.definition.line">
+        <field name="definition_id" ref="peminjaman_mobil_tier_definition"/>
+        <field name="sequence">1</field>
+        <field name="reviewer_selection">formula</field>
+        <field name="reviewer_user_field">manager_dept_id</field>
+    </record>
+
+    <!-- STEP 2 : SPV GA -->
+    <record id="peminjaman_mobil_tier_line_spv_ga" model="tier.definition.line">
+        <field name="definition_id" ref="peminjaman_mobil_tier_definition"/>
+        <field name="sequence">2</field>
+        <field name="reviewer_selection">formula</field>
+        <field name="reviewer_user_field">spv_ga_id</field>
+    </record>
+
+    <!-- STEP 3 : MANAGER GA -->
+    <record id="peminjaman_mobil_tier_line_manager_ga" model="tier.definition.line">
+        <field name="definition_id" ref="peminjaman_mobil_tier_definition"/>
+        <field name="sequence">3</field>
+        <field name="reviewer_selection">formula</field>
+        <field name="reviewer_user_field">manager_ga_id</field>
+    </record>
+
+</odoo>

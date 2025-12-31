@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+
+  <template id="report_peminjaman_mobil_document">
+    <main>
+
+      <!-- ===== FORCE FONT ARIAL ===== -->
+      <style type="text/css">
+        html, body, table, td, th, div, span {
+          font-family: Arial, Helvetica, sans-serif !important;
+          font-size: 11px;
+          line-height: 1.6;
+          letter-spacing: 0px;
+          color: #000000;
+        }
+        th {
+          font-weight: bold;
+        }
+      </style>
+      <!-- ===== END FONT ===== -->
+
+      <t t-foreach="docs" t-as="o">
+
+        <!-- ================= FRAME LUAR ================= -->
+        <table style="width:100%; border-collapse:collapse; border:1px solid black;">
+          <tr>
+            <td style="padding:0;">
+
+              <!-- ================= HEADER ================= -->
+              <table style="width:100%; border-collapse:collapse;">
+                <tr>
+
+                  <!-- KIRI -->
+                  <td style="width:65%; vertical-align:top; padding:8px;">
+                    <img t-att-src="request.env['ir.config_parameter'].sudo().get_param('web.base.url') + '/peminjaman_mobil/static/description/logodpp.png'"
+                         style="height:48px; display:block; margin-bottom:4px;"/>
+
+                    <div style="font-weight:bold; font-size:14px;">
+                      PT. DIAN PANDU PRATAMA
+                    </div>
+
+                    <div style="font-size:11px;">
+                      Jl. Jababeka XII Blok I, Kawasan Industri Jababeka I, Cikarang<br/>
+                      Tlp: 021-8935016 ext 1402, email: dianpandup@patria.co.id
+                    </div>
+                  </td>
+
+                  <!-- KANAN -->
+                  <td style="width:35%; padding:0; vertical-align:top; border-left:1px solid black;">
+                    <table style="width:100%; border-collapse:collapse;">
+                      <tr>
+                        <td style="border-bottom:1px solid black; text-align:center; font-weight:bold; font-size:15px; height:64px; vertical-align:middle;">
+                          PERMOHONAN PEMAKAIAN<br/>KENDARAAN
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="border-bottom:1px solid black; font-size:13px; height:32px; vertical-align:middle; padding-left:8px;">
+                          No Dokumen : DPP-FR-FAHCGA-007
+                        </td>
+                      </tr>
+                      <tr>
+                        <td style="font-size:13px; height:32px; vertical-align:middle; padding-left:8px;">
+                          DATE :
+                          <span t-field="o.create_date"
+                                t-options="{'widget': 'date'}"/>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+
+                </tr>
+
+                <tr>
+                  <td colspan="2" style="border-top:1px solid black;"></td>
+                </tr>
+              </table>
+
+              <!-- ================= INFORMASI PEMOHON ================= -->
+              <table style="width:100%; border-collapse:collapse;">
+                <tr>
+                  <td style="width:50%; padding:6px; vertical-align:top;">
+                    Pemohon : <t t-esc="o.peminjam_id.name"/><br/>
+                    Sopir : <t t-esc="o.sopir_id.name"/><br/>
+                    Tgl berangkat :
+                    <span t-field="o.tanggal_berangkat"
+                          t-options="{'widget': 'date'}"/><br/>
+                    Tgl kembali :
+                    <span t-field="o.tanggal_kembali"
+                          t-options="{'widget': 'date'}"/>
+                  </td>
+
+                  <td style="width:50%; padding:6px; vertical-align:top;">
+                    Dept / Section : <t t-esc="o.department_id.name"/><br/>
+                    Unit (No Pol) : <t t-esc="o.vehicle_id.name"/><br/>
+                    Jam berangkat :
+                    <t t-esc="o.jam_berangkat_local"/><br/>
+                    Jam kembali :
+                    <t t-esc="o.jam_kembali_local"/>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- ================= TABEL TUJUAN ================= -->
+              <table style="width:100%; border-collapse:collapse; border-top:1px solid black; border-bottom:1px solid black; table-layout:fixed;">
+                <tr>
+                  <th style="border-right:1px solid black; border-bottom:1px solid black; width:5%;">No</th>
+                  <th style="border-right:1px solid black; border-bottom:1px solid black;">Tujuan</th>
+                  <th style="border-right:1px solid black; border-bottom:1px solid black;">Wilayah</th>
+                  <th style="border-right:1px solid black; border-bottom:1px solid black;">Keperluan</th>
+                  <th style="border-bottom:1px solid black;">Catatan</th>
+                </tr>
+
+                <tr style="height:140px;">
+                  <td style="border-right:1px solid black;"></td>
+                  <td style="border-right:1px solid black; padding:6px 8px;"><t t-esc="o.tujuan"/></td>
+                  <td style="border-right:1px solid black; padding:6px 8px;"><t t-esc="o.wilayah"/></td>
+                  <td style="border-right:1px solid black; padding:6px 8px;"><t t-esc="o.keperluan"/></td>
+                  <td style="padding:6px 8px;"><t t-esc="o.catatan"/></td>
+                </tr>
+              </table>
+
+              <!-- ================= TANGGAL ================= -->
+              <div style="padding:6px; text-align:right;">
+                Cikarang,
+                <span t-field="o.tanggal_berangkat"
+                      t-options="{'widget': 'date'}"/>
+              </div>
+
+              <!-- ================= TANDA TANGAN ================= -->
+              <table style="width:100%; margin-top:14px; text-align:center;">
+                <tr>
+                  <td>
+                    Mengetahui,<br/>
+                    Manager General Affair
+                    <div style="height:60px;"></div>
+                    (<t t-esc="o.manager_ga_id.name or '..............'"/>)
+                  </td>
+
+                  <td>
+                    Menyetujui,<br/>
+                    SPV General Affair
+                    <div style="height:60px;"></div>
+                    (<t t-esc="o.spv_ga_id.name or '..............'"/>)
+                  </td>
+
+                  <td>
+                    Mengetahui,<br/>
+                    Manager Dept Pemohon
+                    <div style="height:60px;"></div>
+                    (<t t-esc="o.manager_dept_id.name or '..............'"/>)
+                  </td>
+
+                  <td>
+                    <br/>
+                    Diajukan Oleh:
+                    <div style="height:60px;"></div>
+                    (<t t-esc="o.peminjam_id.name or '..............'"/>)
+                  </td>
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </t>
+    </main>
+  </template>
+
+  <report
+      id="action_report_peminjaman_mobil"
+      model="peminjaman.mobil"
+      string="Form Peminjaman Kendaraan"
+      report_type="qweb-pdf"
+      name="peminjaman_mobil.report_peminjaman_mobil_document"
+      print_report_name="'Form_Peminjaman_%s' % (object.no_peminjaman)"/>
+
+</odoo>

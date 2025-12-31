@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- TREE VIEW -->
+    <record id="view_peminjaman_mobil_tree" model="ir.ui.view">
+        <field name="name">peminjaman.mobil.tree</field>
+        <field name="model">peminjaman.mobil</field>
+        <field name="arch" type="xml">
+            <tree string="Daftar Peminjaman">
+                <field name="no_peminjaman"/>
+                <field name="peminjam_id"/>
+                <field name="vehicle_id"/>
+                <field name="tanggal_berangkat" widget="datetime"/>
+                <field name="tanggal_kembali" widget="datetime"/>
+                <field name="tujuan"/>
+                <field name="state"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- FORM VIEW -->
+    <record id="view_peminjaman_mobil_form" model="ir.ui.view">
+        <field name="name">peminjaman.mobil.form</field>
+        <field name="model">peminjaman.mobil</field>
+        <field name="arch" type="xml">
+            <form string="Peminjaman Kendaraan">
+                <header>
+
+                    <!-- SUBMIT -->
+                    <button name="action_submit" string="Submit" type="object"
+                            states="draft" class="btn-primary"
+                            attrs="{'invisible': [('can_submit','=', False)]}"
+                            groups="base.group_user"/>
+
+                    <!-- APPROVAL FLOW -->
+                    <button name="action_manager_dept_approve" string="Approve (Manager Dept)"
+                            type="object" states="submitted"
+                            attrs="{'invisible': [('can_manager_dept_approve','=', False)]}"
+                            class="btn-success"
+                            groups="peminjaman_mobil.group_dept_manager"/>
+
+                    <button name="action_spv_ga_approve" string="Approve (SPV GA)"
+                            type="object" states="manager_dept_approved"
+                            attrs="{'invisible': [('can_spv_ga_approve','=', False)]}"
+                            class="btn-success"
+                            groups="peminjaman_mobil.group_spv_ga"/>
+
+                    <button name="action_manager_ga_approve" string="Approve (Manager GA)"
+                            type="object" states="spv_ga_approved"
+                            attrs="{'invisible': [('can_manager_ga_approve','=', False)]}"
+                            class="btn-success"
+                            groups="peminjaman_mobil.group_manager_ga"/>
+
+                    <!-- START TRIP -->
+                    <button name="action_start_trip" string="Start Trip"
+                            type="object" states="manager_ga_approved"
+                            attrs="{'invisible': [('can_start_trip','=', False)]}"
+                            class="btn-warning"
+                            groups="base.group_user"/>
+
+                    <!-- RETURN -->
+                    <button name="action_return" string="Return"
+                            type="object" states="on_trip"
+                            attrs="{'invisible': [('can_return','=', False)]}"
+                            class="btn-dark"
+                            groups="base.group_user"/>
+
+                    <!-- REFUSE -->
+                    <button name="action_refuse" string="Refuse" type="object"
+                            states="submitted,manager_dept_approved,spv_ga_approved,manager_ga_approved"
+                            class="btn-danger"
+                            groups="peminjaman_mobil.group_dept_manager,
+                                    peminjaman_mobil.group_spv_ga,
+                                    peminjaman_mobil.group_manager_ga"/>
+
+                    <!-- STATUSBAR -->
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,submitted,manager_dept_approved,spv_ga_approved,manager_ga_approved,on_trip,returned"/>
+                </header>
+
+                <sheet>
+
+                    <!-- PERMISSION FLAGS -->
+                    <field name="can_submit" invisible="1"/>
+                    <field name="can_manager_dept_approve" invisible="1"/>
+                    <field name="can_spv_ga_approve" invisible="1"/>
+                    <field name="can_manager_ga_approve" invisible="1"/>
+                    <field name="can_start_trip" invisible="1"/>
+                    <field name="can_return" invisible="1"/>
+
+                    <div class="oe_title">
+                        <label for="no_peminjaman"/>
+                        <h2><field name="no_peminjaman" readonly="1"/></h2>
+                    </div>
+
+                    <!-- FORM CONTENT -->
+                    <group>
+                        <group>
+                            <field name="peminjam_id"/>
+                            <field name="department_id"/>
+                            <field name="sopir_id"/>
+                            <field name="tanggal_berangkat" widget="datetime"/>
+                            <field name="tanggal_kembali" widget="datetime"/>
+                            <field name="km_awal"/>
+                            <field name="km_akhir"/>
+                            <field name="jarak_tempuh" readonly="1"/>
+                        </group>
+
+                        <group>
+                            <field name="tujuan"/>
+                            <field name="wilayah"/>
+                            <field name="keperluan"/>
+                            <field name="catatan"/>
+                        </group>
+                    </group>
+
+                    <group string="Approval">
+                        <field name="manager_dept_id"/>
+                        <field name="spv_ga_id"/>
+                        <field name="manager_ga_id"/>
+                    </group>
+
+                    <field name="show_reviews" invisible="1"/>
+
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- REVIEW SECTION (INHERIT FORM) -->
+    <record id="view_peminjaman_mobil_form_reviews" model="ir.ui.view">
+        <field name="name">peminjaman.mobil.form.reviews.inherit</field>
+        <field name="model">peminjaman.mobil</field>
+        <field name="inherit_id" ref="peminjaman_mobil.view_peminjaman_mobil_form"/>
+        <field name="arch" type="xml">
+
+            <xpath expr="//sheet" position="after">
+                <div class="oe_subsection">
+                    <button type="object" name="action_toggle_show_reviews"
+                            string="Reviews" class="btn btn-sm"/>
+
+                    <div attrs="{'invisible':[('show_reviews','=',False)]}">
+                        <field name="review_ids" nolabel="1"
+                               widget="one2many_list"
+                               options="{'no_create': True, 'no_delete': True, 'no_edit': True}">
+                            <tree create="false" delete="false" edit="false">
+                                <field name="sequence"/>
+                                <field name="requested_by_name"/>
+                                <field name="description"/>
+                                <field name="status" widget="badge"/>
+                                <field name="todo_by_name"/>
+                                <field name="done_by_name"/>
+                                <field name="validation_date"/>
+                                <field name="comment"/>
+                            </tree>
+                        </field>
+                    </div>
+                </div>
+            </xpath>
+
+        </field>
+    </record>
+
+    <!-- KANBAN VIEW -->
+    <record id="view_peminjaman_mobil_kanban" model="ir.ui.view">
+        <field name="name">peminjaman.mobil.kanban</field>
+        <field name="model">peminjaman.mobil</field>
+        <field name="arch" type="xml">
+
+            <kanban>
+                <field name="state"/>
+                <field name="vehicle_status"/>
+                <field name="no_peminjaman"/>
+                <field name="peminjam_id"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record">
+
+                            <div>
+                                <strong><field name="no_peminjaman"/></strong><br/>
+                                <field name="peminjam_id"/>
+                            </div>
+
+                            <div style="margin-top:5px;">
+
+                                <t t-if="record.state.value == 'draft'">
+                                    <span class="badge badge-secondary">Draft</span>
+                                </t>
+                                <t t-if="record.state.value == 'submitted'">
+                                    <span class="badge badge-warning">Submitted</span>
+                                </t>
+                                <t t-if="record.state.value == 'manager_dept_approved'">
+                                    <span class="badge badge-info">Mgr Dept Approved</span>
+                                </t>
+                                <t t-if="record.state.value == 'spv_ga_approved'">
+                                    <span class="badge badge-primary">SPV GA Approved</span>
+                                </t>
+                                <t t-if="record.state.value == 'manager_ga_approved'">
+                                    <span class="badge badge-success">Mgr GA Approved</span>
+                                </t>
+                                <t t-if="record.state.value == 'on_trip'">
+                                    <span class="badge badge-warning">On Trip</span>
+                                </t>
+                                <t t-if="record.state.value == 'returned'">
+                                    <span class="badge badge-dark">Returned</span>
+                                </t>
+
+                                <t t-if="record.vehicle_status.value == 'standby'">
+                                    <span class="badge badge-secondary ml-1">Standby</span>
+                                </t>
+                                <t t-if="record.vehicle_status.value == 'on_trip'">
+                                    <span class="badge badge-primary ml-1">On Trip</span>
+                                </t>
+                                <t t-if="record.vehicle_status.value == 'returned'">
+                                    <span class="badge badge-dark ml-1">Returned</span>
+                                </t>
+
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+
+            </kanban>
+
+        </field>
+    </record>
+
+</odoo>

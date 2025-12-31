@@ -1,0 +1,14 @@
+<odoo>
+    <record id="peminjaman_mobil_tier_demo_1" model="peminjaman.mobil.tier">
+        <field name="name">Manager Dept</field>
+        <field name="sequence">1</field>
+    </record>
+    <record id="peminjaman_mobil_tier_demo_2" model="peminjaman.mobil.tier">
+        <field name="name">SPV GA</field>
+        <field name="sequence">2</field>
+    </record>
+    <record id="peminjaman_mobil_tier_demo_3" model="peminjaman.mobil.tier">
+        <field name="name">Manager GA</field>
+        <field name="sequence">3</field>
+    </record>
+</odoo>

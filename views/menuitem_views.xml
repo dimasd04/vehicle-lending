@@ -1,0 +1,17 @@
+<odoo>
+
+    <record id="action_view_peminjaman_histori_filtered" model="ir.actions.act_window">
+        <field name="name">Data Peminjaman</field>
+        <field name="res_model">peminjaman.mobil</field>
+        <field name="view_mode">tree,form</field>
+        <field name="context">{}</field>
+        <field name="help" type="html">
+            <p>Menampilkan histori dan proses approval peminjaman kendaraan.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_dashboard_peminjaman_mobil" name="Peminjaman Kendaraan" web_icon="peminjaman_mobil,static/description/icon.png"/>
+    <menuitem id="menu_mobil_master" name="Daftar Kendaraan" parent="menu_dashboard_peminjaman_mobil" action="action_mobil_master"/>
+    <menuitem id="menu_data_peminjaman" name="Data Peminjaman" parent="menu_dashboard_peminjaman_mobil" action="action_view_peminjaman_histori_filtered"/>
+    
+</odoo>

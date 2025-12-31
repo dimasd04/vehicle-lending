@@ -1,0 +1,11 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_mobil_master_employee,mobil.master employee,model_mobil_master,base.group_user,1,0,0,0
+access_peminjaman_mobil_user,peminjaman.mobil user,model_peminjaman_mobil,base.group_user,1,1,1,0
+access_peminjaman_mobil_spv,peminjaman.mobil spv,model_peminjaman_mobil,peminjaman_mobil.group_spv_ga,1,1,1,0
+access_peminjaman_mobil_manager,peminjaman.mobil manager,model_peminjaman_mobil,peminjaman_mobil.group_manager_ga,1,1,1,0
+access_peminjaman_mobil_deptmanager,peminjaman.mobil deptmanager,model_peminjaman_mobil,peminjaman_mobil.group_dept_manager,1,1,1,0
+access_peminjaman_mobil_review_user,peminjaman.mobil.review user,model_peminjaman_mobil_review,base.group_user,1,0,1,0
+access_peminjaman_mobil_review_spv,peminjaman.mobil.review spv,model_peminjaman_mobil_review,peminjaman_mobil.group_spv_ga,1,1,1,0
+access_peminjaman_mobil_review_managerga,peminjaman.mobil.review manager ga,model_peminjaman_mobil_review,peminjaman_mobil.group_manager_ga,1,1,1,0
+access_peminjaman_mobil_review_deptmanager,peminjaman.mobil.review deptmanager,model_peminjaman_mobil_review,peminjaman_mobil.group_dept_manager,1,1,1,0
+access_mobil_master_admin,mobil.master admin,model_mobil_master,group_manager_ga,1,1,1,1

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Submit ke Manager Dept -->
+    <record id="email_submit_to_manager_dept" model="mail.template">
+        <field name="name">Peminjaman - Submit ke Manager Dept</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="subject">Permintaan Peminjaman - ${object.no_peminjaman}</field>
+        <field name="body_html"><![CDATA[
+            <p>Hai ${(object.manager_dept_id.name or '')},</p>
+            <p>Ada permintaan peminjaman: <b>${object.no_peminjaman}</b>.</p>
+            <p><a href="${object.get_form_url()}">Buka permintaan</a></p>
+        ]]></field>
+    </record>
+
+    <!-- Submit ke SPV GA -->
+    <record id="email_submit_to_spv" model="mail.template">
+        <field name="name">Peminjaman - Notif ke SPV</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="subject">Permintaan Peminjaman - ${object.no_peminjaman}</field>
+        <field name="body_html"><![CDATA[
+            <p>Hai ${(object.spv_ga_id.name or '')},</p>
+            <p>Permintaan sudah disetujui Manager Dept: <b>${object.no_peminjaman}</b>.</p>
+            <p><a href="${object.get_form_url()}">Buka permintaan</a></p>
+        ]]></field>
+    </record>
+
+    <!-- Submit ke Manager GA -->
+    <record id="email_spv_to_manager" model="mail.template">
+        <field name="name">Peminjaman - Notif ke Manager GA</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="subject">Permintaan Peminjaman - ${object.no_peminjaman}</field>
+        <field name="body_html"><![CDATA[
+            <p>Hai ${(object.manager_ga_id.name or '')},</p>
+            <p>Permintaan sudah disetujui SPV: <b>${object.no_peminjaman}</b>.</p>
+            <p><a href="${object.get_form_url()}">Buka permintaan</a></p>
+        ]]></field>
+    </record>
+
+    <!-- Notif ke Pemohon -->
+    <record id="email_dept_to_user" model="mail.template">
+        <field name="name">Peminjaman - Notif ke Pemohon</field>
+        <field name="email_from">${(user.email or '')|safe}</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="subject">Permintaan Peminjaman Disetujui - ${object.no_peminjaman}</field>
+        <field name="body_html"><![CDATA[
+            <p>Halo ${object.peminjam_id.name},</p>
+            <p>Permintaan Anda <b>${object.no_peminjaman}</b> telah disetujui.</p>
+            <p><a href="${object.get_form_url()}">Buka permintaan</a></p>
+        ]]></field>
+    </record>
+</odoo>

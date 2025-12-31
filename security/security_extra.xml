@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<odoo>
+
+    <!-- Requester: hanya create & read -->
+    <record id="rule_peminjaman_user" model="ir.rule">
+        <field name="name">Peminjaman Mobil - Requester</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="groups" eval="[(4, ref('peminjaman_mobil.group_requester'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="0"/>
+        <field name="perm_create" eval="1"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- SPV GA -->
+    <record id="rule_peminjaman_spv" model="ir.rule">
+        <field name="name">Peminjaman Mobil - SPV GA</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="groups" eval="[(4, ref('peminjaman_mobil.group_spv_ga'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- Manager GA -->
+    <record id="rule_peminjaman_manager" model="ir.rule">
+        <field name="name">Peminjaman Mobil - Manager GA</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="groups" eval="[(4, ref('peminjaman_mobil.group_manager_ga'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+    <!-- Manager Departemen (atasan pemohon) -->
+    <record id="rule_peminjaman_manager_dept" model="ir.rule">
+        <field name="name">Peminjaman Mobil - Manager Dept</field>
+        <field name="model_id" ref="peminjaman_mobil.model_peminjaman_mobil"/>
+        <field name="groups" eval="[(4, ref('peminjaman_mobil.group_dept_manager'))]"/>
+        <field name="perm_read" eval="1"/>
+        <field name="perm_write" eval="1"/>
+        <field name="perm_create" eval="0"/>
+        <field name="perm_unlink" eval="0"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+    </record>
+
+</odoo>

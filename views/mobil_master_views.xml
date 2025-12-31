@@ -1,0 +1,181 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!--KANBAN VIEW-->
+    <record id="view_mobil_master_kanban" model="ir.ui.view">
+        <field name="name">mobil.master.kanban</field>
+        <field name="model">mobil.master</field>
+        <field name="arch" type="xml">
+            <kanban class="o_kanban_mobile">
+                <field name="name"/>
+                <field name="no_polisi"/>
+                <field name="jenis"/>
+                <field name="status"/>
+                <field name="area"/>
+                <field name="image"/>
+                <field name="keterangan"/>
+
+                <templates>
+                    <t t-name="kanban-box">
+                        <div class="oe_kanban_global_click o_kanban_record mobil_kanban_card"
+                             style="width:260px; border:2px solid #ccc; border-radius:10px; margin:10px; text-align:center; padding:15px; background:#fff;">
+
+                            <!-- FOTO KENDARAAN -->
+                            <t t-if="record.image.raw_value">
+                                <img t-att-src="'data:image/png;base64,' + record.image.raw_value"
+                                     width="100" height="80"
+                                     style="object-fit:cover; border-radius:10px; margin-bottom:10px;"/>
+                            </t>
+                            <t t-else="">
+                                <t t-if="record.jenis.raw_value == 'mobil'">
+                                    <img t-att-src="'/peminjaman_mobil/static/description/icon.png'"
+                                         width="100" height="80"
+                                         style="object-fit:cover; border-radius:10px; margin-bottom:10px;"/>
+                                </t>
+                                <t t-elif="record.jenis.raw_value == 'motor'">
+                                    <img t-att-src="'/peminjaman_mobil/static/description/motor.png'"
+                                         width="100" height="80"
+                                         style="object-fit:cover; border-radius:10px; margin-bottom:10px;"/>
+                                </t>
+                                <t t-else="">
+                                    <i class="fa fa-car fa-4x" style="color:#7f8c8d; margin-bottom:10px;"></i>
+                                </t>
+                            </t>
+
+                            <!-- INFO -->
+                            <div style="font-weight:700; font-size:15px; margin-bottom:4px;">
+                                <t t-esc="record.name.value"/>
+                            </div>
+                            <div style="font-size:13px; color:#444;">
+                                <t t-esc="record.no_polisi.value"/>
+                            </div>
+                            <div style="font-size:12px; color:#777;">
+                                <t t-esc="record.jenis.value"/>
+                            </div>
+                            <div style="font-size:12px; color:#2563eb; margin-bottom:8px;">
+                                <t t-esc="record.area.value"/>
+                            </div>
+
+                            <!-- STATUS -->
+                            <div style="margin-top:8px; display:flex; justify-content:center; gap:6px; flex-wrap:wrap;">
+                                <t t-set="st" t-value="record.status.raw_value or 'unknown'"/>
+
+                                <t t-if="st == 'ready'">
+                                    <button disabled="true"
+                                            style="background:#22c55e; color:white; border:none; border-radius:6px; padding:5px 10px;">
+                                        🟩 Ready
+                                    </button>
+                                </t>
+
+                                <t t-elif="st == 'standby'">
+                                    <button disabled="true"
+                                            style="background:#facc15; color:black; border:none; border-radius:6px; padding:5px 10px;">
+                                        🟨 Standby
+                                    </button>
+                                </t>
+
+                                <t t-elif="st == 'maintenance'">
+                                    <button disabled="true"
+                                            style="background:#0ea5e9; color:white; border:none; border-radius:6px; padding:5px 10px;">
+                                        🔧 Maintenance
+                                    </button>
+                                </t>
+
+                                <t t-elif="st == 'on_trip'">
+                                    <button disabled="true"
+                                            style="background:#ef4444; color:white; border:none; border-radius:6px; padding:5px 10px;">
+                                        🟥 On Trip
+                                    </button>
+                                </t>
+
+                                <t t-elif="st == 'returned'">
+                                    <button disabled="true"
+                                            style="background:#9ca3af; color:white; border:none; border-radius:6px; padding:5px 10px;">
+                                        ⬜ Returned
+                                    </button>
+                                </t>
+
+                                <t t-else="">
+                                    <button disabled="true"
+                                            style="background:#d1d5db; color:black; border:none; border-radius:6px; padding:5px 10px;">
+                                        ⬜ Unknown
+                                    </button>
+                                </t>
+
+                                <!-- TOMBOL PINJAM -->
+                                <button type="object" name="action_pinjam"
+                                        class="btn btn-primary"
+                                        style="background:#2563eb; color:white; border:none; border-radius:6px; padding:5px 10px;">
+                                    Pinjam
+                                </button>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!--FORM VIEW ADMIN-->
+    <record id="view_mobil_master_form_admin" model="ir.ui.view">
+        <field name="name">mobil.master.form.admin</field>
+        <field name="model">mobil.master</field>
+        <field name="arch" type="xml">
+            <form string="Data Kendaraan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="no_polisi"/>
+                            <field name="jenis"/>
+                            <field name="warna"/>
+                            <field name="status"/>
+                            <field name="area"/>
+                        </group>
+                        <group>
+                            <field name="image" widget="image"/>
+                            <field name="keterangan"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+        <field name="groups_id" eval="[(4, ref('base.group_system'))]"/>
+    </record>
+
+    <!--FORM VIEW USER (READONLY)-->
+    <record id="view_mobil_master_form_user" model="ir.ui.view">
+        <field name="name">mobil.master.form.user</field>
+        <field name="model">mobil.master</field>
+        <field name="arch" type="xml">
+            <form string="Data Kendaraan">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name" readonly="1"/>
+                            <field name="no_polisi" readonly="1"/>
+                            <field name="jenis" readonly="1"/>
+                            <field name="warna" readonly="1"/>
+                            <field name="status" readonly="1"/>
+                            <field name="area" readonly="1"/>
+                        </group>
+                        <group>
+                            <field name="image" readonly="1"/>
+                            <field name="keterangan" readonly="1"/>
+                        </group>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+        <field name="groups_id" eval="[(4, ref('base.group_user'))]"/>
+    </record>
+
+    <!--ACTION WINDOW-->
+    <record id="action_mobil_master" model="ir.actions.act_window">
+        <field name="name">Daftar Kendaraan</field>
+        <field name="res_model">mobil.master</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="view_id" ref="view_mobil_master_kanban"/>
+    </record>
+
+</odoo>
